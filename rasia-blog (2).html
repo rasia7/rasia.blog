@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rasia — Blog Ekonomi & Keuangan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e12;
+    --cream: #f7f7fb;
+    --gold: #00d4aa;
+    --gold-light: #7fffd4;
+    --rust: #7c4dff;
+    --sage: #00b894;
+    --paper: #16161e;
+    --border: #2a2a38;
+    --muted: #8888aa;
+    --surface: #1e1e2a;
+    --text: #e8e8f0;
+    --text-dim: #a0a0c0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a0a12 0%, #13132a 50%, #0e0e1c 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(0,212,170,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-ornament {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--rust), var(--gold), transparent);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .blog-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  .blog-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 10vw, 100px);
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+  }
+
+  .blog-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .blog-tagline {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    letter-spacing: 0.06em;
+  }
+
+  .header-divider {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin: 24px auto 0;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    background: rgba(14,14,18,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    border-top: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.4);
+    transition: box-shadow 0.3s;
+  }
+
+  nav.scrolled {
+    box-shadow: 0 4px 40px rgba(0,212,170,0.08);
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    padding: 16px 0;
+    cursor: pointer;
+  }
+
+  .nav-logo span { color: var(--gold); font-style: italic; }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 18px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+
+  nav a:hover {
+    color: var(--gold);
+  }
+
+  nav a.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .nav-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    gap: 8px;
+    transition: border-color 0.2s;
+  }
+
+  .search-box:focus-within {
+    border-color: var(--gold);
+  }
+
+  .search-box input {
+    border: none;
+    background: transparent;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text);
+    width: 140px;
+    outline: none;
+    letter-spacing: 0.05em;
+  }
+
+  .search-box input::placeholder { color: var(--muted); }
+  .search-icon { color: var(--muted); font-size: 13px; }
+
+  /* MAIN LAYOUT */
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 52px 40px;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 56px;
+  }
+
+  /* PAGE SECTIONS */
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+
+  /* PAGE HEADER BANNER */
+  .page-banner {
+    background: linear-gradient(135deg, #0a0a12 0%, #13132a 100%);
+    padding: 40px 40px;
+    max-width: 100%;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 100% at 0% 50%, rgba(0,212,170,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .page-banner-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+
+  .page-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--text);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .page-banner p {
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+
+  /* ARTICLE CARD GRID */
+  .article-grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  .article-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .article-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 24px rgba(0,212,170,0.12);
+    transform: translateY(-2px);
+  }
+
+  .card-category {
+    display: inline-block;
+    background: rgba(124,77,255,0.2);
+    color: #b39dff;
+    border: 1px solid rgba(124,77,255,0.35);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .card-excerpt {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+
+  /* ABOUT PAGE */
+  .about-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px;
+    margin-bottom: 24px;
+  }
+
+  .about-avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--rust) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 900;
+    color: white;
+    margin: 0 auto 24px;
+    box-shadow: 0 0 40px rgba(0,212,170,0.25);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .contact-item:last-child { border-bottom: none; }
+
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    border-radius: 8px;
+  }
+
+  .post-header {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .post-category {
+    display: inline-block;
+    background: rgba(124,77,255,0.2);
+    color: #b39dff;
+    border: 1px solid rgba(124,77,255,0.35);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .post-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .post-meta {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .post-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* CONTENT */
+  .post-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(0,212,170,0.3);
+  }
+
+  .post-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin: 32px 0 12px;
+  }
+
+  .post-content p {
+    margin-bottom: 18px;
+    text-align: justify;
+    hyphens: auto;
+    color: var(--text-dim);
+  }
+
+  .lead {
+    font-size: 19px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--text);
+    margin-bottom: 28px;
+    padding-left: 20px;
+    border-left: 4px solid var(--gold);
+  }
+
+  /* PULLQUOTE */
+  blockquote {
+    background: rgba(0,212,170,0.06);
+    border: 1px solid rgba(0,212,170,0.2);
+    color: var(--gold-light);
+    padding: 28px 32px;
+    margin: 36px 0;
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.6;
+    border-radius: 8px;
+  }
+
+  blockquote::before {
+    content: '\201C';
+    font-size: 80px;
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    line-height: 1;
+    opacity: 0.4;
+  }
+
+  blockquote cite {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    font-style: normal;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: rgba(0,184,148,0.07);
+    border: 1px solid rgba(0,184,148,0.25);
+    border-left: 4px solid var(--sage);
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    color: var(--sage);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .formula-box .formula-title {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .formula-box .formula {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--gold-light);
+    text-align: center;
+    padding: 8px 0;
+  }
+
+  /* CANVAS CHART */
+  .chart-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 32px 0;
+  }
+
+  .chart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .chart-subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 24px;
+    height: 3px;
+    border-radius: 2px;
+  }
+
+  /* INFO TABLE */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 15px;
+  }
+
+  .info-table th {
+    background: var(--surface);
+    color: var(--gold);
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .info-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text-dim);
+  }
+
+  .info-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* SIDEBAR */
+  .sidebar { position: relative; }
+
+  .widget {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .widget-header {
+    background: rgba(0,212,170,0.08);
+    border-bottom: 1px solid var(--border);
+    color: var(--gold);
+    padding: 12px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .widget-body { padding: 20px; }
+
+  .author-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--rust) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: white;
+    box-shadow: 0 0 30px rgba(0,212,170,0.2);
+  }
+
+  .author-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .author-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .author-bio { font-size: 13.5px; color: var(--text-dim); line-height: 1.7; text-align: center; }
+
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .tag:hover { background: rgba(0,212,170,0.12); color: var(--gold); border-color: var(--gold); }
+
+  .recent-post {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--text);
+  }
+
+  .recent-post:last-child { border-bottom: none; }
+  .recent-post-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #080810;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+    padding: 40px 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  footer .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .post-header { animation: fadeUp 0.7s ease both; }
+  .post-content { animation: fadeUp 0.7s 0.15s ease both; }
+  .sidebar { animation: fadeUp 0.7s 0.3s ease both; }
+
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-ornament"></div>
+  <div class="header-inner">
+    <div class="blog-eyebrow">✦ Blog Pribadi ✦</div>
+    <div class="blog-title"><em>Ra</em>sia</div>
+    <div class="blog-tagline">Catatan Pemikiran Ekonomi, Keuangan & Kebijakan Publik</div>
+    <div class="header-divider"></div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('beranda')" style="cursor:pointer"><span>Ra</span>sia</div>
+    <div class="nav-links">
+      <a href="javascript:void(0)" onclick="showPage('beranda')" class="active" data-page="beranda">Beranda</a>
+      <a href="javascript:void(0)" onclick="showPage('makroekonomi')" data-page="makroekonomi">Makroekonomi</a>
+      <a href="javascript:void(0)" onclick="showPage('keuangan')" data-page="keuangan">Keuangan</a>
+      <a href="javascript:void(0)" onclick="showPage('kebijakan')" data-page="kebijakan">Kebijakan</a>
+      <a href="javascript:void(0)" onclick="showPage('upload')" data-page="upload">⬆ Upload</a>
+      <a href="javascript:void(0)" onclick="showPage('tentang')" data-page="tentang">Tentang</a>
+    </div>
+    <div class="nav-search">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Cari artikel...">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE: BERANDA -->
+<div class="page-section active" id="page-beranda">
+<!-- MAIN -->
+<div class="layout">
+  <!-- ARTICLE -->
+  <main>
+    <article>
+      <div class="post-header">
+        <span class="post-category">Makroekonomi</span>
+        <h1 class="post-title">Pasar Uang dalam Perspektif Teori Makroekonomi</h1>
+        <div class="post-meta">
+          <span>✦ Rasia</span>
+          <span>📅 2 Maret 2026</span>
+          <span>⏱ 12 menit baca</span>
+        </div>
+      </div>
+
+      <div class="post-content">
+
+        <p class="lead">
+          Pasar uang merupakan salah satu pilar fundamental dalam kerangka analisis makroekonomi modern. Memahami mekanisme keseimbangan antara penawaran dan permintaan uang adalah kunci untuk memahami bagaimana kebijakan moneter bekerja dalam perekonomian.
+        </p>
+
+        <h2>1. Pengertian Pasar Uang</h2>
+        <p>
+          Dalam teori makroekonomi, <strong>pasar uang</strong> (<em>money market</em>) adalah pasar di mana terjadi interaksi antara permintaan uang dan penawaran uang yang pada akhirnya menentukan tingkat suku bunga keseimbangan dalam perekonomian. Berbeda dengan pasar modal yang berfokus pada instrumen jangka panjang, pasar uang berkonsentrasi pada instrumen keuangan jangka pendek dengan likuiditas tinggi.
+        </p>
+        <p>
+          Konsep pasar uang pertama kali dianalisis secara sistematis oleh <em>John Maynard Keynes</em> dalam karyanya <em>The General Theory of Employment, Interest and Money</em> (1936), yang kemudian menjadi fondasi dari kerangka analisis IS-LM yang dikembangkan oleh John Hicks dan Alvin Hansen.
+        </p>
+
+        <blockquote>
+          "Suku bunga bukan sekadar harga dari modal, melainkan harga dari menyerahkan likuiditas — preferensi manusia akan kebebasan finansial."
+          <cite>— J.M. Keynes, The General Theory, 1936</cite>
+        </blockquote>
+
+        <h2>2. Permintaan Uang (Money Demand)</h2>
+        <p>
+          Keynes mengidentifikasi tiga motif utama mengapa masyarakat memegang uang, yang dikenal sebagai <strong>Teori Preferensi Likuiditas</strong>:
+        </p>
+
+        <table class="info-table">
+          <thead>
+            <tr>
+              <th>Motif</th>
+              <th>Deskripsi</th>
+              <th>Faktor Penentu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Transaksi</strong></td>
+              <td>Uang untuk kebutuhan transaksi sehari-hari barang dan jasa</td>
+              <td>Pendapatan (Y) ↑</td>
+            </tr>
+            <tr>
+              <td><strong>Berjaga-jaga</strong></td>
+              <td>Uang sebagai cadangan untuk kebutuhan tak terduga</td>
+              <td>Pendapatan (Y) ↑</td>
+            </tr>
+            <tr>
+              <td><strong>Spekulasi</strong></td>
+              <td>Uang untuk memanfaatkan peluang investasi di pasar aset</td>
+              <td>Suku bunga (r) ↓</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          Secara matematis, fungsi permintaan uang dapat dituliskan sebagai:
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-title">Fungsi Permintaan Uang Keynesian</div>
+          <div class="formula">L = L₁(Y) + L₂(r)</div>
+          <div style="margin-top:10px;font-size:13px;color:var(--muted);line-height:1.8">
+            L = Total permintaan uang riil<br>
+            L₁(Y) = Permintaan untuk transaksi & berjaga-jaga (fungsi positif Y)<br>
+            L₂(r) = Permintaan spekulatif (fungsi negatif r)
+          </div>
+        </div>
+
+        <p>
+          Dalam teori kuantitas uang yang dirumuskan oleh <em>Irving Fisher</em>, hubungan antara jumlah uang beredar, kecepatan perputaran uang, harga, dan output dirumuskan sebagai:
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-title">Persamaan Kuantitas Fisher (Quantity Equation)</div>
+          <div class="formula">M × V = P × Y</div>
+          <div style="margin-top:10px;font-size:13px;color:var(--muted);line-height:1.8">
+            M = Jumlah uang beredar &nbsp;|&nbsp; V = Kecepatan perputaran uang<br>
+            P = Tingkat harga umum &nbsp;|&nbsp; Y = Output riil (PDB)
+          </div>
+        </div>
+
+        <!-- CHART 1: Money Demand Curve -->
+        <div class="chart-container">
+          <div class="chart-title">Kurva Permintaan Uang (Liquidity Preference)</div>
+          <div class="chart-subtitle">Hubungan Negatif antara Suku Bunga dan Permintaan Uang</div>
+          <canvas id="demandChart" width="580" height="380"></canvas>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#8b3a1c"></div>L(Y₀) — Kurva Awal</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#c8952a;border-top:2px dashed #c8952a"></div>L(Y₁) — Pendapatan Meningkat</div>
+          </div>
+        </div>
+
+        <h2>3. Penawaran Uang (Money Supply)</h2>
+        <p>
+          Penawaran uang dalam kerangka makroekonomi diasumsikan ditentukan secara eksogen oleh otoritas moneter — dalam hal ini <strong>Bank Sentral</strong>. Bank sentral mengendalikan jumlah uang beredar melalui tiga instrumen utama: operasi pasar terbuka (<em>open market operations</em>), rasio cadangan wajib (<em>reserve requirement</em>), dan tingkat suku bunga diskonto.
+        </p>
+        <p>
+          Karena penawaran uang ditentukan oleh kebijakan bank sentral dan tidak tergantung pada tingkat suku bunga, kurva penawaran uang berbentuk vertikal (perfectly inelastic) pada sumbu kuantitas uang.
+        </p>
+
+        <!-- CHART 2: Money Market Equilibrium -->
+        <div class="chart-container">
+          <div class="chart-title">Keseimbangan Pasar Uang</div>
+          <div class="chart-subtitle">Perpotongan Penawaran (Ms) dan Permintaan Uang (Md) Menentukan r*</div>
+          <canvas id="equilibriumChart" width="580" height="400"></canvas>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#3d5a3e"></div>Ms — Penawaran Uang (Vertikal)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#8b3a1c"></div>Md — Permintaan Uang</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#c8952a;height:2px;border-top:2px dashed #c8952a"></div>r* — Suku Bunga Keseimbangan</div>
+          </div>
+        </div>
+
+        <h2>4. Efek Kebijakan Moneter</h2>
+        <p>
+          Kebijakan moneter ekspansif — di mana bank sentral meningkatkan jumlah uang beredar melalui pembelian surat berharga di pasar terbuka — akan menggeser kurva Ms ke kanan, menurunkan suku bunga keseimbangan. Sebaliknya, kebijakan moneter kontraktif akan menggeser Ms ke kiri, menaikkan suku bunga.
+        </p>
+
+        <!-- CHART 3: Monetary Policy Effect -->
+        <div class="chart-container">
+          <div class="chart-title">Efek Kebijakan Moneter Ekspansif</div>
+          <div class="chart-subtitle">Peningkatan Jumlah Uang Beredar Menurunkan Suku Bunga</div>
+          <canvas id="policyChart" width="580" height="400"></canvas>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#3d5a3e"></div>Ms₀ — Penawaran Awal</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#3d5a3e;opacity:0.5"></div>Ms₁ — Penawaran Setelah Ekspansi</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#8b3a1c"></div>Md — Permintaan Uang</div>
+          </div>
+        </div>
+
+        <h2>5. Kerangka IS-LM: Integrasi Pasar Uang dan Barang</h2>
+        <p>
+          Kerangka IS-LM yang dikembangkan oleh John Hicks (1937) mengintegrasikan pasar uang (kurva LM) dengan pasar barang (kurva IS) untuk menentukan keseimbangan simultan output dan suku bunga dalam perekonomian.
+        </p>
+        <p>
+          <strong>Kurva LM</strong> (Liquidity preference–Money supply) merepresentasikan kombinasi pasangan output (Y) dan suku bunga (r) yang menciptakan keseimbangan di pasar uang. Kurva LM memiliki slope positif karena peningkatan output meningkatkan permintaan uang untuk transaksi, sehingga mendorong suku bunga naik.
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-title">Kondisi Keseimbangan LM</div>
+          <div class="formula">M/P = L(r, Y) = kY − hr</div>
+          <div style="margin-top:10px;font-size:13px;color:var(--muted);line-height:1.8">
+            M/P = Penawaran uang riil &nbsp;|&nbsp; k = Sensitivitas thd. pendapatan<br>
+            h = Sensitivitas thd. suku bunga &nbsp;|&nbsp; L(r,Y) = Permintaan uang
+          </div>
+        </div>
+
+        <!-- CHART 4: IS-LM -->
+        <div class="chart-container">
+          <div class="chart-title">Kurva IS-LM</div>
+          <div class="chart-subtitle">Keseimbangan Simultan Pasar Barang (IS) dan Pasar Uang (LM)</div>
+          <canvas id="islmChart" width="580" height="400"></canvas>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#8b3a1c"></div>Kurva IS — Pasar Barang</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#3d5a3e"></div>Kurva LM — Pasar Uang</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#c8952a"></div>E* — Titik Keseimbangan</div>
+          </div>
+        </div>
+
+        <h2>6. Implikasi Kebijakan</h2>
+        <p>
+          Pemahaman tentang pasar uang memiliki implikasi kebijakan yang sangat penting. Ketika perekonomian mengalami resesi, bank sentral dapat melakukan ekspansi moneter untuk menurunkan suku bunga dan mendorong investasi. Namun, efektivitas kebijakan ini bergantung pada elastisitas investasi terhadap suku bunga dan kondisi <em>liquidity trap</em> yang diamati Keynes — yaitu situasi di mana suku bunga sudah sangat rendah sehingga kebijakan moneter menjadi tidak efektif.
+        </p>
+        <p>
+          Dalam konteks Indonesia, Bank Indonesia menggunakan BI Rate sebagai suku bunga acuan yang menjadi sinyal utama arah kebijakan moneter. Perubahan BI Rate berdampak langsung pada tingkat suku bunga di pasar uang antarbank (PUAB) dan selanjutnya mempengaruhi suku bunga kredit perbankan, investasi, dan pada akhirnya output dan inflasi.
+        </p>
+
+        <blockquote>
+          "Kebijakan moneter yang efektif bukan hanya soal menentukan jumlah uang beredar, tetapi soal mengelola ekspektasi seluruh pelaku pasar terhadap masa depan perekonomian."
+          <cite>— Ben Bernanke, mantan Chairman Federal Reserve</cite>
+        </blockquote>
+
+        <h2>7. Kesimpulan</h2>
+        <p>
+          Pasar uang dalam perspektif makroekonomi merupakan arena di mana kebijakan moneter bertemu dengan perilaku masyarakat dalam memegang uang. Keseimbangan antara penawaran dan permintaan uang menentukan suku bunga, yang selanjutnya memengaruhi keputusan investasi, konsumsi, dan pada akhirnya output dan lapangan kerja.
+        </p>
+        <p>
+          Kerangka analisis dari Keynes hingga model IS-LM tetap relevan sebagai alat untuk memahami dinamika perekonomian dan merancang respons kebijakan yang tepat di tengah ketidakpastian ekonomi global yang terus berkembang.
+        </p>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Author -->
+    <div class="widget">
+      <div class="widget-header">✦ Penulis</div>
+      <div class="widget-body" style="text-align:center">
+        <div class="author-avatar">R</div>
+        <div class="author-name">Rasia</div>
+        <div class="author-role">Ekonom &amp; Penulis Lepas</div>
+        <p class="author-bio">Tertarik pada kajian makroekonomi, kebijakan moneter, dan dinamika pasar keuangan Indonesia dan global.</p>
+      </div>
+    </div>
+
+    <!-- Recent Posts -->
+    <div class="widget">
+      <div class="widget-header">✦ Tulisan Terkini</div>
+      <div class="widget-body">
+        <div class="recent-post">
+          <div>Inflasi dan Kebijakan Suku Bunga Bank Indonesia 2026</div>
+          <div class="recent-post-date">18 Feb 2026</div>
+        </div>
+        <div class="recent-post">
+          <div>Paradoks Menabung: Ketika Hemat Merugikan Perekonomian</div>
+          <div class="recent-post-date">5 Feb 2026</div>
+        </div>
+        <div class="recent-post">
+          <div>Teori Pertumbuhan Ekonomi: Solow vs Romer</div>
+          <div class="recent-post-date">22 Jan 2026</div>
+        </div>
+        <div class="recent-post">
+          <div>Defisit Anggaran: Beban atau Stimulus?</div>
+          <div class="recent-post-date">10 Jan 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tags -->
+    <div class="widget">
+      <div class="widget-header">✦ Topik</div>
+      <div class="widget-body">
+        <div class="tag-cloud">
+          <a class="tag" href="#">Makroekonomi</a>
+          <a class="tag" href="#">Pasar Uang</a>
+          <a class="tag" href="#">Inflasi</a>
+          <a class="tag" href="#">IS-LM</a>
+          <a class="tag" href="#">Bank Sentral</a>
+          <a class="tag" href="#">Keynes</a>
+          <a class="tag" href="#">PDB</a>
+          <a class="tag" href="#">Investasi</a>
+          <a class="tag" href="#">BI Rate</a>
+          <a class="tag" href="#">Likuiditas</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quote Widget -->
+    <div class="widget" style="background:rgba(0,212,170,0.06);border-color:rgba(0,212,170,0.2)">
+      <div class="widget-header" style="background:rgba(0,212,170,0.08);border-bottom:1px solid rgba(0,212,170,0.15)">✦ Kutipan Ekonomi</div>
+      <div class="widget-body" style="color:var(--gold-light);font-family:'Playfair Display',serif;font-style:italic;font-size:15px;line-height:1.7">
+        "Ekonomi adalah ilmu tentang bagaimana masyarakat menggunakan sumber daya yang langka untuk memenuhi keinginan yang tidak terbatas."
+        <div style="margin-top:12px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);font-style:normal;letter-spacing:0.1em">— Paul Samuelson</div>
+      </div>
+    </div>
+
+  </aside>
+</div><!-- /.layout -->
+</div><!-- /#page-beranda -->
+
+<!-- PAGE: MAKROEKONOMI -->
+<div class="page-section" id="page-makroekonomi">
+  <div class="page-banner">
+    <div class="page-banner-inner">
+      <h2>Makroekonomi</h2>
+      <p>Kajian mendalam tentang output, inflasi, pengangguran, dan kebijakan moneter</p>
+    </div>
+  </div>
+  <div style="max-width:960px;margin:0 auto;padding:40px 24px;display:grid;grid-template-columns:1fr 290px;gap:52px;">
+    <div>
+      <div class="article-grid">
+        <div class="article-card" onclick="showPage('beranda')">
+          <span class="card-category">Pasar Uang</span>
+          <div class="card-title">Pasar Uang dalam Perspektif Teori Makroekonomi</div>
+          <div class="card-excerpt">Memahami keseimbangan penawaran dan permintaan uang, kurva IS-LM, dan implikasi kebijakan moneter terhadap suku bunga dan output perekonomian.</div>
+          <div class="card-meta"><span>✦ Rasia</span><span>📅 2 Maret 2026</span><span>⏱ 12 menit</span></div>
+        </div>
+        <div class="article-card">
+          <span class="card-category">Inflasi</span>
+          <div class="card-title">Inflasi dan Kebijakan Suku Bunga Bank Indonesia 2026</div>
+          <div class="card-excerpt">Analisis dampak kebijakan BI Rate terhadap ekspektasi inflasi, nilai tukar rupiah, dan pertumbuhan ekonomi domestik di tengah tekanan global.</div>
+          <div class="card-meta"><span>✦ Rasia</span><span>📅 18 Feb 2026</span><span>⏱ 9 menit</span></div>
+        </div>
+        <div class="article-card">
+          <span class="card-category">Pertumbuhan</span>
+          <div class="card-title">Teori Pertumbuhan Ekonomi: Model Solow vs Model Romer</div>
+          <div class="card-excerpt">Perbandingan antara model pertumbuhan neoklasik Solow-Swan dengan model pertumbuhan endogen Romer dalam konteks pembangunan ekonomi Indonesia.</div>
+          <div class="card-meta"><span>✦ Rasia</span><span>📅 22 Jan 2026</span><span>⏱ 11 menit</span></div>
+        </div>
+        <div class="article-card">
+          <span class="card-category">Paradoks</span>
+          <div class="card-title">Paradoks Menabung: Ketika Hemat Merugikan Perekonomian</div>
+          <div class="card-excerpt">Fenomena paradox of thrift Keynes dalam konteks perlambatan konsumsi rumah tangga dan dampaknya terhadap agregat permintaan nasional.</div>
+          <div class="card-meta"><span>✦ Rasia</span><span>📅 5 Feb 2026</span><span>⏱ 7 menit</span></div>
+        </div>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div class="widget">
+        <div class="widget-header">✦ Topik Makroekonomi</div>
+        <div class="widget-body">
+          <div class="tag-cloud">
+            <a class="tag">IS-LM</a><a class="tag">Pasar Uang</a><a class="tag">Inflasi</a>
+            <a class="tag">Phillips Curve</a><a class="tag">Keynesian</a><a class="tag">PDB</a>
+            <a class="tag">Solow</a><a class="tag">Multiplier</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- PAGE: KEUANGAN -->
+<div class="page-section" id="page-keuangan">
+  <div class="page-banner">
+    <div class="page-banner-inner">
+      <h2>Keuangan</h2>
+      <p>Analisis pasar modal, instrumen investasi, dan manajemen risiko keuangan</p>
+    </div>
+  </div>
+  <div style="max-width:960px;margin:0 auto;padding:40px 24px;display:grid;grid-template-columns:1fr 290px;gap:52px;">
+    <div>
+      <div class="article-grid">
+        <div class="article-card">
+          <span class="card-category">Investasi</span>
+          <div class="card-title">Teori Portofolio Modern: Diversifikasi dan Risiko Optimal</div>
+          <div class="card-excerpt">Memahami Capital Asset Pricing Model (CAPM) dan Efficient Frontier dalam konteks pengelolaan portofolio investasi yang efisien.</div>
+          <div class="card-meta"><span>✦ Rasia</span><span>📅 28 Feb 2026</span><span>⏱ 10 menit</span></div>
+        </div>
+        <div class="article-card">
+          <span class="card-category">Obligasi</span>
+          <div class="card-title">Kurva Yield dan Sinyal Resesi: Membaca Pasar Obligasi</div>
+          <div class="card-excerpt">Bagaimana inversi kurva yield menjadi indikator prediktif paling andal untuk mendeteksi potensi resesi ekonomi enam bulan ke depan.</div>
+          <div class="card-meta"><span>✦ Rasia</span><span>📅 15 Feb 2026</span><span>⏱ 8 menit</span></div>
+        </div>
+        <div class="article-card">
+          <span class="card-category">Pasar Modal</span>
+          <div class="card-title">Hipotesis Pasar Efisien di Era Algorithmic Trading</div>
+          <div class="card-excerpt">Relevansi Efficient Market Hypothesis (EMH) Fama ketika sebagian besar transaksi pasar modal dilakukan oleh algoritma berfrekuensi tinggi.</div>
+          <div class="card-meta"><span>✦ Rasia</span><span>📅 8 Jan 2026</span><span>⏱ 13 menit</span></div>
+        </div>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div class="widget">
+        <div class="widget-header">✦ Topik Keuangan</div>
+        <div class="widget-body">
+          <div class="tag-cloud">
+            <a class="tag">CAPM</a><a class="tag">Obligasi</a><a class="tag">Saham</a>
+            <a class="tag">Yield Curve</a><a class="tag">Risiko</a><a class="tag">EMH</a>
+            <a class="tag">Derivatif</a><a class="tag">IDX</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- PAGE: KEBIJAKAN -->
+<div class="page-section" id="page-kebijakan">
+  <div class="page-banner">
+    <div class="page-banner-inner">
+      <h2>Kebijakan</h2>
+      <p>Telaah kritis terhadap kebijakan fiskal, moneter, dan struktural pemerintah</p>
+    </div>
+  </div>
+  <div style="max-width:960px;margin:0 auto;padding:40px 24px;display:grid;grid-template-columns:1fr 290px;gap:52px;">
+    <div>
+      <div class="article-grid">
+        <div class="article-card">
+          <span class="card-category">Fiskal</span>
+          <div class="card-title">Defisit Anggaran: Beban atau Stimulus Pertumbuhan?</div>
+          <div class="card-excerpt">Perdebatan teori tentang dampak defisit anggaran terhadap pertumbuhan ekonomi antara pandangan Keynesian, Ricardian Equivalence, dan MMT.</div>
+          <div class="card-meta"><span>✦ Rasia</span><span>📅 10 Jan 2026</span><span>⏱ 9 menit</span></div>
+        </div>
+        <div class="article-card">
+          <span class="card-category">Perdagangan</span>
+          <div class="card-title">Proteksionisme vs Perdagangan Bebas: Pelajaran dari Perang Dagang</div>
+          <div class="card-excerpt">Analisis biaya dan manfaat kebijakan tarif impor dalam kerangka teori keunggulan komparatif Ricardo dan dampaknya pada kesejahteraan konsumen.</div>
+          <div class="card-meta"><span>✦ Rasia</span><span>📅 20 Des 2025</span><span>⏱ 11 menit</span></div>
+        </div>
+        <div class="article-card">
+          <span class="card-category">Moneter</span>
+          <div class="card-title">Kebijakan Moneter Non-Konvensional: QE dan Batasannya</div>
+          <div class="card-excerpt">Evaluasi efektivitas Quantitative Easing sebagai instrumen kebijakan moneter non-standar pasca krisis keuangan global 2008.</div>
+          <div class="card-meta"><span>✦ Rasia</span><span>📅 5 Des 2025</span><span>⏱ 12 menit</span></div>
+        </div>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div class="widget">
+        <div class="widget-header">✦ Topik Kebijakan</div>
+        <div class="widget-body">
+          <div class="tag-cloud">
+            <a class="tag">APBN</a><a class="tag">Fiskal</a><a class="tag">BI Rate</a>
+            <a class="tag">Tarif</a><a class="tag">QE</a><a class="tag">Subsidi</a>
+            <a class="tag">Regulasi</a><a class="tag">Pajak</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- PAGE: UPLOAD -->
+<div class="page-section" id="page-upload">
+  <div class="page-banner">
+    <div class="page-banner-inner">
+      <h2>Upload Materi</h2>
+      <p>Unggah dokumen, slide, video, atau gambar untuk blog Rasia</p>
+    </div>
+  </div>
+  <div style="max-width:1100px;margin:0 auto;padding:52px 40px;">
+    <div style="max-width:580px;margin:0 auto;">
+
+      <!-- DROPZONE -->
+      <div id="uploadDropzone" style="border:2px dashed #2a2a38;border-radius:16px;padding:3rem 2rem;text-align:center;cursor:pointer;background:#1e1e2a;position:relative;overflow:hidden;transition:all .25s ease;">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(0,212,170,.06),transparent 70%);pointer-events:none"></div>
+        <div id="uploadIconWrap" style="width:64px;height:64px;background:rgba(0,212,170,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;transition:transform .3s ease;">
+          <svg style="width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        </div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:.5rem;">Seret & lepas file di sini</div>
+        <div style="color:var(--muted);font-size:.85rem;margin-bottom:1.25rem;">atau klik untuk memilih file</div>
+        <button id="uploadBrowseBtn" style="background:var(--gold);color:#0d0d0f;border:none;padding:.6rem 1.4rem;border-radius:8px;font-family:'DM Mono',monospace;font-size:.85rem;font-weight:600;cursor:pointer;letter-spacing:.05em;">Pilih File</button>
+        <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+          <span style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;padding:.2rem .6rem;font-size:.75rem;color:var(--muted);font-family:'DM Mono',monospace;">PDF</span>
+          <span style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;padding:.2rem .6rem;font-size:.75rem;color:var(--muted);font-family:'DM Mono',monospace;">DOCX</span>
+          <span style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;padding:.2rem .6rem;font-size:.75rem;color:var(--muted);font-family:'DM Mono',monospace;">PPT</span>
+          <span style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;padding:.2rem .6rem;font-size:.75rem;color:var(--muted);font-family:'DM Mono',monospace;">MP4</span>
+          <span style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;padding:.2rem .6rem;font-size:.75rem;color:var(--muted);font-family:'DM Mono',monospace;">JPG/PNG</span>
+          <span style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;padding:.2rem .6rem;font-size:.75rem;color:var(--muted);font-family:'DM Mono',monospace;">max 50MB</span>
+        </div>
+      </div>
+      <input type="file" id="uploadFileInput" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.mp4,.jpg,.jpeg,.png" style="display:none">
+
+      <!-- FILE LIST -->
+      <div id="uploadFileList" style="margin-top:1.25rem;display:flex;flex-direction:column;gap:.75rem;"></div>
+
+      <!-- UPLOAD BUTTON -->
+      <button id="uploadSubmitBtn" style="display:none;width:100%;margin-top:1.25rem;background:var(--rust);color:#fff;border:none;border-radius:12px;padding:.85rem;font-family:'DM Mono',monospace;font-size:.95rem;font-weight:700;cursor:pointer;letter-spacing:.05em;transition:opacity .2s;">⬆ Upload Sekarang</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: TENTANG -->
+<div class="page-section" id="page-tentang">
+  <div class="page-banner">
+    <div class="page-banner-inner">
+      <h2>Tentang Saya</h2>
+      <p>Mengenal lebih dekat penulis di balik blog ini</p>
+    </div>
+  </div>
+  <div style="max-width:760px;margin:0 auto;padding:48px 24px;">
+    <div class="about-section" style="text-align:center;">
+      <div class="about-avatar-large">R</div>
+      <div style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700;margin-bottom:6px;">Rasia</div>
+      <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;">Ekonom · Penulis · Peneliti</div>
+      <p style="color:var(--muted);font-size:16px;line-height:1.9;max-width:520px;margin:0 auto;">
+        Saya adalah seorang penulis dan peneliti yang berfokus pada kajian makroekonomi, kebijakan moneter, dan dinamika pasar keuangan. Melalui blog ini, saya berupaya menyajikan analisis ekonomi yang mendalam namun tetap mudah dipahami oleh pembaca dari berbagai latar belakang.
+      </p>
+    </div>
+    <div class="about-section">
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--gold);">Kontak & Media Sosial</div>
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div style="font-weight:600;margin-bottom:2px;">Email</div>
+          <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--muted);"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fe9f95939f92d0878b8d8b98be9b939f9792d09d9193">[email&#160;protected]</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon" style="font-size:13px;">in</div>
+        <div>
+          <div style="font-weight:600;margin-bottom:2px;">LinkedIn</div>
+          <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--muted);">linkedin.com/in/akmalyusuf</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">𝕏</div>
+        <div>
+          <div style="font-weight:600;margin-bottom:2px;">Twitter / X</div>
+          <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--muted);">@akmal_yusuf</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div style="font-weight:600;margin-bottom:2px;">Lokasi</div>
+          <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--muted);">Tangerang, Banten, Indonesia</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-section">
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--gold);">Keahlian & Minat</div>
+      <div class="tag-cloud">
+        <span class="tag">Makroekonomi</span><span class="tag">Kebijakan Moneter</span><span class="tag">Pasar Modal</span>
+        <span class="tag">Ekonometrika</span><span class="tag">Analisis Data</span><span class="tag">Penulisan Ilmiah</span>
+        <span class="tag">Kebijakan Publik</span><span class="tag">Keuangan Internasional</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Rasia</div>
+  <div>Blog Ekonomi &amp; Keuangan &nbsp;✦&nbsp; © 2026 Semua Hak Dilindungi</div>
+  <div style="margin-top:8px;font-size:10px">Dibuat dengan semangat mengkaji ilmu ekonomi untuk Indonesia yang lebih baik</div>
+</footer>
+
+<script>
+// ===================== NAVIGATION =====================
+function showPage(pageId) {
+  // Hide all pages
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  // Show target page
+  const target = document.getElementById('page-' + pageId);
+  if (target) target.classList.add('active');
+  // Update active nav link
+  document.querySelectorAll('nav a[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === pageId);
+  });
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Sticky nav shadow on scroll
+window.addEventListener('scroll', function() {
+  const nav = document.getElementById('mainNav');
+  if (window.scrollY > 10) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+
+// Search input filter (basic)
+document.querySelector('.search-box input').addEventListener('input', function(e) {
+  const q = e.target.value.toLowerCase();
+  if (!q) return;
+  document.querySelectorAll('.article-card, .post-header').forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.style.opacity = text.includes(q) ? '1' : '0.35';
+  });
+  if (!q) {
+    document.querySelectorAll('.article-card, .post-header').forEach(c => c.style.opacity = '1');
+  }
+});
+
+
+function drawArrow(ctx, fromX, fromY, toX, toY, color = '#e8e8f0') {
+  const headlen = 10;
+  const angle = Math.atan2(toY - fromY, toX - fromX);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(fromX, fromY);
+  ctx.lineTo(toX, toY);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(toX, toY);
+  ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI/6), toY - headlen * Math.sin(angle - Math.PI/6));
+  ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI/6), toY - headlen * Math.sin(angle + Math.PI/6));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function setupCanvas(id) {
+  const canvas = document.getElementById(id);
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = 580 * dpr;
+  canvas.height = parseInt(canvas.getAttribute('height')) * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  return { ctx, W: 580, H: parseInt(canvas.getAttribute('height')) };
+}
+
+// Color palette
+const C = {
+  rust: '#7c4dff',
+  gold: '#00d4aa',
+  sage: '#00b894',
+  ink: '#e8e8f0',
+  muted: '#8888aa',
+  grid: '#2a2a38',
+  bg: '#16161e',
+  blue: '#4a90e2'
+};
+
+// ===================== CHART 1: DEMAND CURVE =====================
+(function() {
+  const { ctx, W, H } = setupCanvas('demandChart');
+  const pad = { l: 70, r: 40, t: 30, b: 60 };
+  const cw = W - pad.l - pad.r;
+  const ch = H - pad.t - pad.b;
+
+  // BG
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = C.grid;
+  ctx.lineWidth = 1;
+  for (let i = 1; i <= 5; i++) {
+    const x = pad.l + cw * i / 5;
+    const y = pad.t + ch * i / 5;
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ch); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + cw, y); ctx.stroke();
+  }
+
+  // Axes
+  drawArrow(ctx, pad.l, pad.t + ch, pad.l + cw + 10, pad.t + ch, C.ink);
+  drawArrow(ctx, pad.l, pad.t + ch, pad.l, pad.t - 10, C.ink);
+
+  // Axis labels
+  ctx.fillStyle = C.ink;
+  ctx.font = 'bold 14px Source Serif 4, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Jumlah Uang (M/P)', pad.l + cw / 2, H - 10);
+  ctx.save();
+  ctx.translate(18, pad.t + ch / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Suku Bunga (r)', 0, 0);
+  ctx.restore();
+
+  // Demand curves
+  function drawDemandCurve(shift, color, label, dashed = false) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.5;
+    if (dashed) ctx.setLineDash([8, 5]);
+    ctx.beginPath();
+    for (let t = 0; t <= 1; t += 0.01) {
+      const x = pad.l + (0.1 + t * 0.7 + shift) * cw;
+      const r = 0.9 - Math.pow(t, 0.55) * 0.8;
+      const y = pad.t + r * ch;
+      if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Label
+    const endX = pad.l + (0.8 + shift) * cw;
+    const endY = pad.t + 0.12 * ch;
+    ctx.fillStyle = color;
+    ctx.font = 'bold 13px DM Mono, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(label, endX - 30, endY - 10);
+  }
+
+  drawDemandCurve(0, C.rust, 'L(Y₀)');
+  drawDemandCurve(0.12, C.gold, 'L(Y₁)', true);
+
+  // Annotation arrow shift
+  ctx.save();
+  ctx.strokeStyle = C.gold;
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([4,3]);
+  ctx.beginPath();
+  ctx.moveTo(pad.l + 0.52 * cw, pad.t + 0.5 * ch);
+  ctx.lineTo(pad.l + 0.64 * cw, pad.t + 0.5 * ch);
+  ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = C.gold;
+  ctx.font = '11px DM Mono';
+  ctx.textAlign = 'center';
+  ctx.fillText('Pergeseran saat Y↑', pad.l + 0.58 * cw, pad.t + 0.45 * ch);
+})();
+
+// ===================== CHART 2: EQUILIBRIUM =====================
+(function() {
+  const { ctx, W, H } = setupCanvas('equilibriumChart');
+  const pad = { l: 70, r: 40, t: 30, b: 60 };
+  const cw = W - pad.l - pad.r;
+  const ch = H - pad.t - pad.b;
+
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = C.grid;
+  ctx.lineWidth = 1;
+  for (let i = 1; i <= 5; i++) {
+    const x = pad.l + cw * i / 5;
+    const y = pad.t + ch * i / 5;
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ch); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + cw, y); ctx.stroke();
+  }
+
+  // Axes
+  drawArrow(ctx, pad.l, pad.t + ch, pad.l + cw + 10, pad.t + ch, C.ink);
+  drawArrow(ctx, pad.l, pad.t + ch, pad.l, pad.t - 10, C.ink);
+
+  ctx.fillStyle = C.ink;
+  ctx.font = 'bold 14px Source Serif 4, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Jumlah Uang (M/P)', pad.l + cw / 2, H - 10);
+  ctx.save();
+  ctx.translate(18, pad.t + ch / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Suku Bunga (r)', 0, 0);
+  ctx.restore();
+
+  // Money Supply (vertical)
+  const msX = pad.l + 0.5 * cw;
+  ctx.strokeStyle = C.sage;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(msX, pad.t + 0.05 * ch);
+  ctx.lineTo(msX, pad.t + ch);
+  ctx.stroke();
+
+  ctx.fillStyle = C.sage;
+  ctx.font = 'bold 14px DM Mono, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('Ms', msX + 18, pad.t + 0.1 * ch);
+
+  // Money Demand curve
+  ctx.strokeStyle = C.rust;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let t = 0; t <= 1; t += 0.01) {
+    const x = pad.l + (0.05 + t * 0.85) * cw;
+    const r = 0.95 - Math.pow(t, 0.5) * 0.85;
+    const y = pad.t + r * ch;
+    if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = C.rust;
+  ctx.font = 'bold 14px DM Mono, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('Md', pad.l + 0.88 * cw, pad.t + 0.14 * ch);
+
+  // Find equilibrium point (where Md curve intersects Ms)
+  // At t where x = msX: (0.05 + t * 0.85) * cw = (msX - pad.l) => t = (0.5 - 0.05) / 0.85 = 0.529
+  const tEq = (0.5 - 0.05) / 0.85;
+  const rEq = 0.95 - Math.pow(tEq, 0.5) * 0.85;
+  const eqX = msX;
+  const eqY = pad.t + rEq * ch;
+
+  // Dashed lines to axes
+  ctx.save();
+  ctx.setLineDash([6, 4]);
+  ctx.strokeStyle = C.gold;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(eqX, eqY); ctx.lineTo(pad.l, eqY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(eqX, eqY); ctx.lineTo(eqX, pad.t + ch); ctx.stroke();
+  ctx.restore();
+
+  // Labels
+  ctx.fillStyle = C.gold;
+  ctx.font = 'bold 13px DM Mono, monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('r*', pad.l - 6, eqY + 5);
+  ctx.textAlign = 'center';
+  ctx.fillText('M₀/P', eqX, pad.t + ch + 18);
+
+  // Equilibrium dot
+  ctx.fillStyle = C.gold;
+  ctx.beginPath();
+  ctx.arc(eqX, eqY, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'white';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Label E
+  ctx.fillStyle = C.ink;
+  ctx.font = 'bold 13px Playfair Display, serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('E*', eqX + 10, eqY - 10);
+})();
+
+// ===================== CHART 3: POLICY EFFECT =====================
+(function() {
+  const { ctx, W, H } = setupCanvas('policyChart');
+  const pad = { l: 70, r: 40, t: 30, b: 60 };
+  const cw = W - pad.l - pad.r;
+  const ch = H - pad.t - pad.b;
+
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = C.grid;
+  ctx.lineWidth = 1;
+  for (let i = 1; i <= 5; i++) {
+    const x = pad.l + cw * i / 5;
+    const y = pad.t + ch * i / 5;
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ch); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + cw, y); ctx.stroke();
+  }
+
+  // Axes
+  drawArrow(ctx, pad.l, pad.t + ch, pad.l + cw + 10, pad.t + ch, C.ink);
+  drawArrow(ctx, pad.l, pad.t + ch, pad.l, pad.t - 10, C.ink);
+
+  ctx.fillStyle = C.ink;
+  ctx.font = 'bold 14px Source Serif 4, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Jumlah Uang (M/P)', pad.l + cw / 2, H - 10);
+  ctx.save();
+  ctx.translate(18, pad.t + ch / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Suku Bunga (r)', 0, 0);
+  ctx.restore();
+
+  // Ms₀ (original)
+  const ms0X = pad.l + 0.38 * cw;
+  ctx.strokeStyle = C.sage;
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(ms0X, pad.t + 0.05 * ch); ctx.lineTo(ms0X, pad.t + ch); ctx.stroke();
+  ctx.fillStyle = C.sage;
+  ctx.font = 'bold 13px DM Mono'; ctx.textAlign = 'center';
+  ctx.fillText('Ms₀', ms0X, pad.t + 0.08 * ch);
+
+  // Ms₁ (shifted right — expansionary)
+  const ms1X = pad.l + 0.62 * cw;
+  ctx.save();
+  ctx.strokeStyle = C.sage;
+  ctx.globalAlpha = 0.45;
+  ctx.lineWidth = 3;
+  ctx.setLineDash([8, 5]);
+  ctx.beginPath(); ctx.moveTo(ms1X, pad.t + 0.05 * ch); ctx.lineTo(ms1X, pad.t + ch); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = '#3d5a3e';
+  ctx.globalAlpha = 0.7;
+  ctx.font = 'bold 13px DM Mono'; ctx.textAlign = 'center';
+  ctx.fillText('Ms₁', ms1X, pad.t + 0.08 * ch);
+  ctx.globalAlpha = 1;
+
+  // Demand curve
+  ctx.strokeStyle = C.rust;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let t = 0; t <= 1; t += 0.01) {
+    const x = pad.l + (0.05 + t * 0.85) * cw;
+    const r = 0.95 - Math.pow(t, 0.5) * 0.85;
+    const y = pad.t + r * ch;
+    if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.fillStyle = C.rust;
+  ctx.font = 'bold 13px DM Mono'; ctx.textAlign = 'left';
+  ctx.fillText('Md', pad.l + 0.88 * cw, pad.t + 0.14 * ch);
+
+  // Equilibrium points
+  function getEqPoint(msX) {
+    const t = ((msX - pad.l) / cw - 0.05) / 0.85;
+    const r = 0.95 - Math.pow(t, 0.5) * 0.85;
+    return { x: msX, y: pad.t + r * ch, r };
+  }
+
+  const eq0 = getEqPoint(ms0X);
+  const eq1 = getEqPoint(ms1X);
+
+  // Dashed horizontal lines
+  ctx.save();
+  ctx.setLineDash([6, 4]);
+  ctx.strokeStyle = '#888';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(pad.l, eq0.y); ctx.lineTo(eq0.x, eq0.y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad.l, eq1.y); ctx.lineTo(eq1.x, eq1.y); ctx.stroke();
+  ctx.restore();
+
+  // r labels
+  ctx.fillStyle = C.ink;
+  ctx.font = 'bold 13px DM Mono'; ctx.textAlign = 'right';
+  ctx.fillText('r₀*', pad.l - 6, eq0.y + 5);
+  ctx.fillText('r₁*', pad.l - 6, eq1.y + 5);
+
+  // Dots
+  [eq0, eq1].forEach((eq, i) => {
+    ctx.fillStyle = i === 0 ? C.sage : C.gold;
+    ctx.beginPath(); ctx.arc(eq.x, eq.y, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'white'; ctx.lineWidth = 2; ctx.stroke();
+  });
+
+  // Arrow showing shift
+  ctx.save();
+  ctx.strokeStyle = C.gold;
+  ctx.lineWidth = 2;
+  ctx.fillStyle = C.gold;
+  drawArrow(ctx, ms0X + 15, pad.t + 0.5 * ch, ms1X - 15, pad.t + 0.5 * ch, C.gold);
+  ctx.restore();
+  ctx.fillStyle = C.gold;
+  ctx.font = '11px DM Mono'; ctx.textAlign = 'center';
+  ctx.fillText('Ekspansi Moneter', (ms0X + ms1X) / 2, pad.t + 0.45 * ch);
+})();
+
+// ===================== CHART 4: IS-LM =====================
+(function() {
+  const { ctx, W, H } = setupCanvas('islmChart');
+  const pad = { l: 70, r: 40, t: 30, b: 60 };
+  const cw = W - pad.l - pad.r;
+  const ch = H - pad.t - pad.b;
+
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = C.grid;
+  ctx.lineWidth = 1;
+  for (let i = 1; i <= 5; i++) {
+    const x = pad.l + cw * i / 5;
+    const y = pad.t + ch * i / 5;
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ch); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + cw, y); ctx.stroke();
+  }
+
+  // Axes — note: X axis is now Y (output), Y axis is r (interest rate)
+  drawArrow(ctx, pad.l, pad.t + ch, pad.l + cw + 10, pad.t + ch, C.ink);
+  drawArrow(ctx, pad.l, pad.t + ch, pad.l, pad.t - 10, C.ink);
+
+  ctx.fillStyle = C.ink;
+  ctx.font = 'bold 14px Source Serif 4, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Output / Pendapatan (Y)', pad.l + cw / 2, H - 10);
+  ctx.save();
+  ctx.translate(18, pad.t + ch / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Suku Bunga (r)', 0, 0);
+  ctx.restore();
+
+  // IS curve (negative slope — higher r → lower I → lower Y)
+  ctx.strokeStyle = C.rust;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let t = 0; t <= 1; t += 0.01) {
+    const x = pad.l + (0.05 + t * 0.9) * cw;
+    const r = 0.85 - t * 0.7;
+    const y = pad.t + r * ch;
+    if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = C.rust;
+  ctx.font = 'bold 15px DM Mono'; ctx.textAlign = 'right';
+  ctx.fillText('IS', pad.l + 0.94 * cw, pad.t + 0.2 * ch);
+
+  // LM curve (positive slope — higher Y → higher Md → higher r)
+  ctx.strokeStyle = C.sage;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let t = 0; t <= 1; t += 0.01) {
+    const x = pad.l + (0.05 + t * 0.9) * cw;
+    const r = 0.15 + t * 0.7;
+    const y = pad.t + r * ch;
+    if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = C.sage;
+  ctx.font = 'bold 15px DM Mono'; ctx.textAlign = 'left';
+  ctx.fillText('LM', pad.l + 0.87 * cw, pad.t + 0.88 * ch);
+
+  // Find intersection: IS: r = 0.85 - t*0.7, LM: r = 0.15 + t*0.7
+  // 0.85 - t*0.7 = 0.15 + t*0.7 => 0.7 = 1.4t => t = 0.5
+  const tEq = 0.5;
+  const eqX = pad.l + (0.05 + tEq * 0.9) * cw;
+  const eqY = pad.t + (0.85 - tEq * 0.7) * ch;
+
+  // Dashed lines to axes
+  ctx.save();
+  ctx.setLineDash([6, 4]);
+  ctx.strokeStyle = C.gold;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(eqX, eqY); ctx.lineTo(pad.l, eqY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(eqX, eqY); ctx.lineTo(eqX, pad.t + ch); ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle = C.gold;
+  ctx.font = 'bold 13px DM Mono'; ctx.textAlign = 'right';
+  ctx.fillText('r*', pad.l - 6, eqY + 5);
+  ctx.textAlign = 'center';
+  ctx.fillText('Y*', eqX, pad.t + ch + 18);
+
+  // Equilibrium dot
+  ctx.fillStyle = C.gold;
+  ctx.beginPath(); ctx.arc(eqX, eqY, 8, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'white';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = C.ink;
+  ctx.font = 'bold 13px Playfair Display, serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('E*', eqX + 10, eqY - 10);
+})();
+</script>
+
+<script>
+// ========== UPLOAD MATERI LOGIC ==========
+(function(){
+  const dropzone = document.getElementById('uploadDropzone');
+  const fileInput = document.getElementById('uploadFileInput');
+  const browseBtn = document.getElementById('uploadBrowseBtn');
+  const fileList  = document.getElementById('uploadFileList');
+  const submitBtn = document.getElementById('uploadSubmitBtn');
+  if (!dropzone) return;
+
+  const MAX = 50 * 1024 * 1024;
+  let files = [];
+
+  const EXT_COLORS = {
+    pdf:  { bg:'rgba(255,107,107,.15)', color:'#ff6b6b' },
+    docx: { bg:'rgba(74,144,226,.15)',  color:'#4a90e2' },
+    doc:  { bg:'rgba(74,144,226,.15)',  color:'#4a90e2' },
+    pptx: { bg:'rgba(255,165,0,.15)',   color:'#ffa500' },
+    ppt:  { bg:'rgba(255,165,0,.15)',   color:'#ffa500' },
+    mp4:  { bg:'rgba(124,77,255,.15)',  color:'#7c4dff' },
+    jpg:  { bg:'rgba(0,212,170,.15)',   color:'#00d4aa' },
+    jpeg: { bg:'rgba(0,212,170,.15)',   color:'#00d4aa' },
+    png:  { bg:'rgba(0,212,170,.15)',   color:'#00d4aa' },
+  };
+
+  function ext(name){ return name.split('.').pop().toLowerCase(); }
+  function fmtSize(b){ return b < 1024*1024 ? (b/1024).toFixed(1)+' KB' : (b/1024/1024).toFixed(1)+' MB'; }
+
+  function addFiles(newFiles){
+    [...newFiles].forEach(f => {
+      if (f.size > MAX){ alert(f.name + ' melebihi batas 50MB'); return; }
+      if (files.find(x => x.name===f.name && x.size===f.size)) return;
+      files.push(f);
+      const e = ext(f.name);
+      const c = EXT_COLORS[e] || { bg:'rgba(255,255,255,.08)', color:'#aaa' };
+      const id = 'uf-' + Date.now() + Math.random().toString(36).slice(2);
+      const item = document.createElement('div');
+      item.style.cssText = 'background:#1e1e2a;border:1px solid #2a2a38;border-radius:12px;padding:.85rem 1rem;display:flex;align-items:center;gap:.85rem;animation:slideIn .3s ease';
+      item.dataset.name = f.name;
+      item.innerHTML = `
+        <div style="width:40px;height:40px;min-width:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:.65rem;font-weight:700;text-transform:uppercase;background:${c.bg};color:${c.color}">${e}</div>
+        <div style="flex:1;overflow:hidden">
+          <div style="font-size:.88rem;font-weight:500;color:#e8e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${f.name}</div>
+          <div style="font-size:.75rem;color:#8888aa;margin-top:.15rem">${fmtSize(f.size)}</div>
+          <div style="background:rgba(255,255,255,.07);border-radius:4px;height:4px;margin-top:.5rem;overflow:hidden"><div id="${id}" style="height:100%;width:0%;background:#00d4aa;transition:width 1.5s ease;border-radius:4px"></div></div>
+          <div id="${id}-st" style="font-size:.75rem;margin-top:.25rem;color:#8888aa">Siap diupload</div>
+        </div>
+        <button class="rm-btn" style="background:none;border:none;cursor:pointer;color:#8888aa;padding:4px;border-radius:6px;font-size:18px;line-height:1" title="Hapus">✕</button>`;
+      item.querySelector('.rm-btn').addEventListener('click', () => {
+        files = files.filter(x => !(x.name===f.name && x.size===f.size));
+        item.remove();
+        submitBtn.style.display = files.length ? 'block' : 'none';
+      });
+      fileList.appendChild(item);
+    });
+    submitBtn.style.display = files.length ? 'block' : 'none';
+  }
+
+  dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.style.borderColor='#00d4aa'; dropzone.style.background='#16201c'; });
+  dropzone.addEventListener('dragleave', () => { dropzone.style.borderColor='#2a2a38'; dropzone.style.background='#1e1e2a'; });
+  dropzone.addEventListener('drop', e => { e.preventDefault(); dropzone.style.borderColor='#2a2a38'; dropzone.style.background='#1e1e2a'; addFiles(e.dataTransfer.files); });
+  browseBtn.addEventListener('click', e => { e.stopPropagation(); fileInput.click(); });
+  dropzone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInput.value=''; });
+
+  submitBtn.addEventListener('click', () => {
+    if (!files.length) return;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Mengupload...';
+    const items = [...fileList.querySelectorAll('[data-name]')];
+    items.forEach((item, i) => {
+      const pb = item.querySelector('[style*="transition:width"]');
+      const st = item.querySelector('[id$="-st"]');
+      setTimeout(() => {
+        if (st) st.textContent = 'Mengupload…';
+        setTimeout(() => {
+          if (pb) pb.style.width = '100%';
+          setTimeout(() => {
+            if (st){ st.textContent = '✓ Berhasil diupload'; st.style.color = '#00d4aa'; }
+            if (i === items.length - 1){
+              submitBtn.textContent = '✓ Semua File Terupload';
+              submitBtn.style.background = '#00d4aa';
+              submitBtn.style.color = '#0d0d0f';
+            }
+          }, 1600);
+        }, 200);
+      }, i * 400);
+    });
+  });
+})();
+</script>
+</body>
+</html>
